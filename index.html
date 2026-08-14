@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>小学英语知识图谱 · 2026</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>📚 小学英语知识图谱</h1>
+    <span class="badge">2026 最新</span>
+  </div>
+  <div class="search-box">
+    <input id="searchInput" type="text" placeholder="🔍 搜索知识点，如：三单、比较级、There be…" />
+    <button id="searchBtn" title="搜索">搜索</button>
+  </div>
+  <nav class="tabs">
+    <button id="tabGraph" class="tab active">知识图谱</button>
+    <button id="tabVocab" class="tab">词汇表</button>
+    <button id="tabList" class="tab">知识点清单</button>
+    <button id="tabAbout" class="tab">说明</button>
+  </nav>
+</header>
+
+<div class="layout">
+  <!-- 左侧：分类导航 -->
+  <aside class="sidebar">
+    <h3>分类</h3>
+    <ul id="catList"></ul>
+    <div class="legend">
+      <h3>图例</h3>
+      <div id="legendBox"></div>
+    </div>
+  </aside>
+
+  <!-- 中间：图谱 / 清单 -->
+  <main class="main">
+    <div id="graphView">
+      <div id="graph"></div>
+      <div class="graph-tip">💡 拖动节点可调整布局 · 滚轮缩放 · 点击节点查看详情</div>
+    </div>
+    <div id="listView" class="hidden"></div>
+    <div id="vocabView" class="hidden">
+      <div class="vocab-toolbar">
+        <h2>📖 小学英语词汇表（约530词）</h2>
+        <div class="vocab-search"><input id="vocabSearch" type="text" placeholder="🔍 搜索单词，如 apple、颜色…" /></div>
+        <div class="vocab-count" id="vocabCount"></div>
+      </div>
+      <div id="vocabBody"></div>
+    </div>
+    <div id="aboutView" class="hidden">
+      <div class="about-card">
+        <h2>关于本站</h2>
+        <p>本站覆盖小学英语（3~6年级）全部考试知识点，依据 <strong>《义务教育英语课程标准（2022年版）》</strong> 整理，适用于 2026 年考试。</p>
+        <h3>📖 内容体系</h3>
+        <ul>
+          <li><strong>语音</strong>：26个字母、元音辅音、自然拼读</li>
+          <li><strong>词汇</strong>：数字、颜色、动物、食物、家庭、学校、时间、交通等分类</li>
+          <li><strong>语法</strong>：名词、代词、冠词、数词、形容词副词、介词、连词、动词</li>
+          <li><strong>时态</strong>：一般现在时、现在进行时、一般将来时、一般过去时</li>
+          <li><strong>句型</strong>：陈述、疑问（一般/特殊/选择）、There be、祈使、感叹</li>
+          <li><strong>交际用语</strong>：问候、介绍、感谢、道歉、购物、问路、打电话等</li>
+          <li><strong>话题</strong>：个人、家庭、学校、日常、饮食、节日、旅行、自然</li>
+          <li><strong>读写技巧</strong>：听力、阅读、写作方法</li>
+          <li><strong>文化</strong>：英语国家、西方节日、中英差异</li>
+        </ul>
+        <h3>💡 使用建议</h3>
+        <ul>
+          <li>先看图谱了解知识结构，再逐个点击节点学习考点</li>
+          <li>用搜索快速定位薄弱知识点</li>
+          <li>结合课本与练习册，重点复习标注"易错"的内容</li>
+        </ul>
+        <p class="footer-note">本站内容仅供学习参考，具体考点以当地教材和考试说明为准。</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- 右侧：详情面板 -->
+  <aside class="detail" id="detailPanel">
+    <div class="detail-empty">👈 点击图谱中的节点<br/>查看知识点详情</div>
+  </aside>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js" onerror="this.remove();var s=document.createElement('script');s.src='https://cdn.staticfile.org/echarts/5.5.0/echarts.min.js';document.head.appendChild(s)"></script>
+<script src="data.js"></script>
+<script src="vocab.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
