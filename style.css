@@ -86,6 +86,38 @@ body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
 .detail .word-grid .word { font-size: 12px; }
 
 @media (max-width: 900px) {
+  body { height: 100dvh; }
+  .topbar { padding: 8px 10px; gap: 8px; }
+  .brand h1 { font-size: 16px; }
+  .brand .badge { display: none; }
+  .search-box { max-width: none; order: 3; flex-basis: 100%; }
+  .search-box input { font-size: 15px; }
+  .tabs { margin-left: auto; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { white-space: nowrap; padding: 6px 12px; font-size: 13px; }
+
   .sidebar { display: none; }
-  .detail { width: 260px; }
+  .main { width: 100%; }
+  .layout { overflow: hidden; }
+
+  /* 移动端分类横向标签 */
+  .mobile-cats { position: absolute; top: 8px; left: 8px; right: 8px; z-index: 5; display: flex; gap: 6px; overflow-x: auto; padding: 4px; scrollbar-width: none; }
+  .mobile-cats::-webkit-scrollbar { display: none; }
+  .mobile-cats .mcat { flex-shrink: 0; background: rgba(255,255,255,.92); border: 1px solid var(--border); border-radius: 14px; padding: 5px 12px; font-size: 13px; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .mobile-cats .mcat.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .graph-tip { bottom: 80px; font-size: 11px; white-space: nowrap; }
+
+  /* 详情 = 底部抽屉 */
+  .detail { position: fixed; left: 0; right: 0; bottom: 0; width: 100%; max-height: 62dvh; border-left: none; border-top: 1px solid var(--border); border-radius: 14px 14px 0 0; box-shadow: 0 -4px 20px rgba(0,0,0,.15); z-index: 20; transform: translateY(102%); transition: transform .25s ease; padding-bottom: 20px; }
+  .detail.open { transform: translateY(0); }
+  .detail-empty { display: none; }
+  .detail .close-btn { position: absolute; top: 8px; right: 10px; background: #edf2f7; border: none; border-radius: 50%; width: 30px; height: 30px; font-size: 16px; cursor: pointer; z-index: 2; }
+  .detail .drag-bar { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); width: 40px; height: 4px; border-radius: 2px; background: #cbd5e0; }
+
+  .word-table { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  .detail .word-grid { grid-template-columns: 1fr 1fr; max-height: 34dvh; }
+
+  .vocab-toolbar h2 { font-size: 16px; }
+  .vocab-search input { width: 100%; }
+  #listView, #vocabView, #aboutView { padding: 12px; }
 }

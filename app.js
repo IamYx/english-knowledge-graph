@@ -26,8 +26,33 @@
     if (!li) return;
     catList.querySelectorAll('li').forEach(x => x.classList.remove('active'));
     li.classList.add('active');
-    renderGraph(li.dataset.cat);
+    const cat = li.dataset.cat;
+    renderGraph(cat);
+    mobileCats.querySelectorAll('.mcat').forEach(chip => chip.classList.toggle('active', chip.dataset.cat === cat));
   });
+
+  /* 移动端分类横向标签 */
+  const mobileCats = document.getElementById('mobileCats');
+  DATA.categories.forEach(c => {
+    const chip = document.createElement('span');
+    chip.className = 'mcat'; chip.dataset.cat = c.id; chip.textContent = c.name;
+    chip.onclick = () => {
+      mobileCats.querySelectorAll('.mcat').forEach(x => x.classList.remove('active'));
+      chip.classList.add('active');
+      renderGraph(c.id);
+      closeMobileDetail();
+    };
+    mobileCats.appendChild(chip);
+  });
+  const isMobile = () => window.matchMedia('(max-width: 900px)').matches;
+  const syncMobileCats = () => mobileCats.classList.toggle('hidden', !isMobile());
+  window.addEventListener('resize', syncMobileCats);
+  syncMobileCats();
+
+  const closeMobileDetail = () => {
+    const panel = document.getElementById('detailPanel');
+    panel.classList.remove('open');
+  };
 
   /* ---------- 图谱渲染 ---------- */
   const graphEl = document.getElementById('graph');
@@ -50,6 +75,17 @@
       ${wordsHtml}
     `;
     panel.scrollTop = 0;
+    /* 移动端：抽屉打开 + 关闭按钮 */
+    if (isMobile()) {
+      if (!panel.querySelector('.close-btn')) {
+        const close = document.createElement('button');
+        close.className = 'close-btn'; close.textContent = '✕';
+        close.onclick = closeMobileDetail;
+        const bar = document.createElement('div'); bar.className = 'drag-bar';
+        panel.prepend(close, bar);
+      }
+      panel.classList.add('open');
+    }
   };
 
   const renderGraph = (catFilter = 'all', highlightId = null) => {
@@ -79,7 +115,7 @@
       }],
     }, true);
     chart.off('click');
-    chart.on('click', p => { if (p.dataType === 'node') showDetail(nodeMap[p.data.id]); });
+    chart.on('click', p => { if (p.dataType === 'node') showDetail(nodeMap[p.data.id]); else closeMobileDetail(); });
     chart.resize();
   };
 
